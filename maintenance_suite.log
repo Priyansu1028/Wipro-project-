@@ -1,0 +1,16 @@
+#!/bin/bash
+LOGFILE="$HOME/maintenance_suite/maintenance_suite.log"
+
+# Function to log messages
+log_message() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOGFILE"
+}
+
+# Function to handle errors and stop the script
+error_exit() {
+    log_message "ERROR: $1"
+    exit 1
+}
+
+# Trap any unexpected error
+trap 'error_exit "Unexpected error occurred on line $LINENO."' ERR
